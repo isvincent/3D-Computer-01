@@ -1,0 +1,22 @@
+export default {
+  code: 'TRACE', name: '一鍵之旅', en: 'From key press to pixel', tag: '跟著一個 A，走遍整臺電腦。', group: '整合應用', use: 0,
+  steps: [
+    { t: '起點：按下 A', say: '現在把學過的零件全部串起來。手指按下鍵盤的 A，金屬接點接通。鍵盤控制器掃描矩陣，確認不是彈跳，花了幾毫秒。', at: 11, p: 'caps', cam: [18, 30, 5], atset: { k1: 'A' } },
+    { t: '第二站：USB', say: '電腦每隔 1 毫秒左右，就會問鍵盤有沒有新消息。鍵盤把 A 鍵的編號，透過 USB 線送進主機。', at: 10, p: 'usba', cam: [15, 10, 4.6], atset: { port: 'usba' } },
+    { t: '第三站：晶片組', say: '訊號進入主機板上的晶片組，再沿著銅箔走線送往 CPU，同時發出中斷通知，意思是：請先停一下，有人按鍵盤。', at: 3, p: 'chipset', cam: [18, 34, 5], atset: { bus: 'usb' } },
+    { t: '第四站：CPU', say: 'CPU 暫停手邊的工作，執行鍵盤驅動程式。作業系統把按鍵編號，依照輸入法換成字元 A，再交給目前使用中的文書軟體。', at: 4, p: 'cores', x: .9, atset: { run: true, hz: 6 } },
+    { t: '第五站：記憶體', say: '文書軟體把 A 寫進記憶體裡的文件，也就是 0100 0001 這八個位元。注意，它現在只在記憶體裡，還沒有存檔。', at: 6, p: 'cells', x: .9, atset: { ch: 'A', refresh: true } },
+    { t: '第六站：顯示卡', say: '軟體要求重畫畫面。顯示卡把字型裡的曲線，轉成一格一格的像素，寫進畫面緩衝區。', at: 7, p: 'die', x: .8, atset: { n: '512', dep: false, go: 1 } },
+    { t: '終點：螢幕', say: '螢幕下一次更新時，把新的畫面讀出來，液晶轉動，光線通過，你就看見了 A。從按下到看見，通常只要幾十毫秒，比眨一次眼還快。', at: 13, p: 'sub', cam: [14, 10, 5.2], atset: { r: 240, g: 240, b: 235, hz: 60 } },
+    { t: '別忘了存檔', say: '最後按下存檔，資料才會從記憶體寫進 SSD，斷電也不怕。恭喜你，走完了一臺電腦完整的運作過程。', at: 8, p: 'nand', x: .9, atset: { demo: 1 } },
+  ],
+  parts: null,
+  specs: [['鍵盤掃描與去彈跳', '約 1 至 10 毫秒'], ['USB 輪詢', '1000 Hz 時平均等 0.5 毫秒'], ['作業系統與軟體', '約 1 至 20 毫秒，差異最大'], ['等待下一張畫面', '60 Hz 時平均 8.3 毫秒'], ['人眨一次眼', '約 100 至 400 毫秒']],
+  like: '像接力賽：每一棒都很快，總時間卻是所有交棒時間加起來。', myth: ['CPU 夠快，打字就不會延遲。', 'CPU 只佔總時間的一小部分，鍵盤、軟體和螢幕更新率常常更關鍵。'],
+  quiz: [{ q: '按下 A 後、還沒存檔，這個字在哪裡？', o: ['只在 SSD', '在記憶體裡', '在鍵盤裡'], a: 1, w: '編輯中的內容先放在記憶體，存檔後才寫進儲存裝置。' }, { q: '60 Hz 螢幕，平均要等多久才輪到下一次更新？', o: ['約 8.3 毫秒', '約 60 毫秒', '約 1 秒'], a: 0, w: '一張 16.7 毫秒，平均等一半。' }],
+  lab: { title: '延遲計算機', hint: '調整各環節，找出誰最拖時間。模型採平均等待時間相加。', ctrl: [{ id: 'poll', k: 'pick', l: '鍵盤回報率', o: [[125, '125 Hz'], [1000, '1000 Hz'], [8000, '8000 Hz']], v: 1000 }, { id: 'deb', k: 'range', l: '去彈跳', min: 1, max: 20, step: 1, v: 5, u: 'ms' }, { id: 'app', k: 'range', l: '系統與軟體', min: 1, max: 50, step: 1, v: 12, u: 'ms' }, { id: 'hz', k: 'pick', l: '螢幕更新率', o: [[60, '60 Hz'], [144, '144 Hz'], [240, '240 Hz']], v: 60 }, { id: 'lcd', k: 'range', l: '面板反應', min: 1, max: 20, step: 1, v: 5, u: 'ms' }],
+    calc: S => [['去彈跳', +S.deb, '#6cc4f5'], ['USB', 500 / S.poll, '#c7a2ff'], ['系統與軟體', +S.app, '#f0b94a'], ['繪圖', 500 / S.hz * .5, '#ff9a7a'], ['等待更新', 500 / S.hz, '#6fe09a'], ['面板反應', +S.lcd, '#e8e2c8']],
+    draw(g, S, D, C) { const L = this.calc(S), T = L.reduce((a, b) => a + b[1], 0), M = Math.max(...L.map(l => l[1])); D.clear(g, '按鍵到畫面的延遲', T.toFixed(1) + ' 毫秒'); let x = 24; L.forEach(([n, v, c], i) => { const w = v / T * 592; g.fillStyle = c; g.fillRect(x, 66, Math.max(1, w - 2), 50); x += w; const y = 152 + i * 34; g.fillStyle = c; g.fillRect(24, y - 9, 18, 18); D.t(g, n, 54, y, 18, v === M ? C.gold : C.ink); g.fillStyle = C.line; g.fillRect(200, y - 7, 300, 14); g.fillStyle = c; g.fillRect(200, y - 7, 300 * v / Math.max(20, M), 14); D.t(g, v.toFixed(2) + ' ms', 616, y, 16, C.ink, 'right', 1); }); const e = ((S.tt || 0) % 1) * 592; g.fillStyle = C.ink; g.fillRect(24 + e, 60, 3, 62); D.t(g, `最拖時間：${L.find(l => l[1] === M)[0]}`, 320, 376, 18, C.gold, 'center'); },
+    status(S) { const L = this.calc(S), T = L.reduce((a, b) => a + b[1], 0); return `總延遲約 ${T.toFixed(1)} 毫秒，最長的是「${L.slice().sort((a, b) => b[1] - a[1])[0][0]}」。`; } },
+  build(k, S) { return { tick(dt) { S.tt = (S.tt || 0) + dt / 3; k.shared.pc?.spin(dt, 1); } }; },
+};

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一臺電腦如何運作｜3D 電腦解剖館</title>
+<meta name="description" content="走進一座蓋在主機板上的 3D 展館，拆解 CPU、記憶體、顯示卡、硬碟等硬體，附語音導覽、互動實驗與測驗，可離線使用。">
+<meta name="theme-color" content="#0b3f2f">
+<meta property="og:title" content="一臺電腦如何運作｜3D 電腦解剖館">
+<meta property="og:description" content="17 座展臺、可拆解的硬體模型、語音導覽與互動實驗。">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/"}}</script>
+</head>
+<body class="home">
+<div id="stage"><canvas id="gl" tabindex="0" aria-label="3D 展館。拖曳旋轉，滾輪或雙指縮放，點展臺參觀。"></canvas><div id="labels" aria-hidden="true"></div></div>
+
+<header id="top">
+  <button id="bHome" class="brand" title="回到全景"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9h14v14H9z" fill="currentColor"/><path d="M12 3v6M16 3v6M20 3v6M12 23v6M16 23v6M20 23v6M3 12h6M3 16h6M3 20h6M23 12h6M23 16h6M23 20h6" stroke="currentColor" stroke-width="2"/></svg><span>一臺電腦如何運作</span></button>
+  <nav aria-label="工具">
+    <button id="bMap" class="tb"><svg viewBox="0 0 24 24"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg><span>所有硬體</span></button>
+    <button id="bAll" class="tb"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>回全景</span></button>
+    <button id="bNight" class="tb ic" aria-pressed="false" title="開關館內燈光"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.300 1 2.100h5c0-.8.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span class="sr">關燈</span></button>
+    <button id="bSnd" class="tb ic" aria-pressed="true" title="聲音"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg><span class="sr">聲音</span></button>
+    <button id="bSet" class="tb ic" title="設定"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4.500v5M8 14.500v5"/></svg><span class="sr">設定</span></button>
+  </nav>
+</header>
+
+<section id="intro" aria-label="開始">
+  <h1>一臺電腦<br>如何運作</h1>
+  <p>走進蓋在主機板上的展館，把 17 種硬體一件一件拆開來看。</p>
+  <div class="go"><button id="sTour" class="pad" disabled>開始語音導覽</button><button id="sFree" class="pad ghost" disabled>自己逛</button></div>
+  <a class="story" href="story.html">偵探篇：改好的海報，為什麼變回原色？</a>
+  <p id="load" role="status">正在布置展館</p>
+</section>
+
+<aside id="panel" aria-label="展品說明" hidden>
+  <div class="ph"><div><span id="pCode" class="code"></span><h2 id="pName"></h2></div><button id="pClose" class="x" aria-label="收起說明">×</button></div>
+  <p id="pTag"></p>
+  <div class="tabs" role="tablist"></div>
+  <div id="pBody" tabindex="-1"></div>
+</aside>
+
+<section id="dock" aria-label="導覽控制" hidden>
+  <div id="cap"><b id="capT"></b><p id="capS" aria-live="polite"></p></div>
+  <div class="ctl">
+    <button id="dPrev" class="rd" aria-label="上一段"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="dPlay" class="rd main" aria-label="播放"><svg viewBox="0 0 24 24"><path class="pl" d="M8 5l11 7-11 7z"/><path class="pa" d="M8 5v14M16 5v14"/></svg></button>
+    <button id="dNext" class="rd" aria-label="下一段"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div id="dots" role="group" aria-label="段落"></div>
+    <label class="xp" title="拆解模型"><span>拆解</span><input id="xr" type="range" min="0" max="1" step="0.01" value="0" aria-label="拆解程度"></label>
+    <button id="dLab" class="tb sm" aria-pressed="false">名稱</button>
+    <button id="dPanel" class="tb sm">說明</button>
+    <button id="dUnit" class="tb sm nx">下一站</button>
+  </div>
+</section>
+
+<div id="talk" role="dialog" aria-label="對話" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<noscript><p class="nos">這個網站需要開啟 JavaScript。</p></noscript>
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

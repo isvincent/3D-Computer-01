@@ -1,0 +1,4 @@
+// 展臺順序：0 在中央，1 至 17 依序排成一圈，最後兩個是整合單元
+import overview from './overview.js'; import cas from './case.js'; import psu from './psu.js'; import motherboard from './motherboard.js'; import cpu from './cpu.js'; import cooler from './cooler.js'; import ram from './ram.js'; import gpu from './gpu.js'; import ssd from './ssd.js'; import hdd from './hdd.js'; import ports from './ports.js'; import keyboard from './keyboard.js'; import mouse from './mouse.js'; import monitor from './monitor.js'; import audio from './audio.js'; import network from './network.js'; import camprint from './camprint.js'; import assembly from './assembly.js'; import boot from './boot.js'; import journey from './journey.js';
+const L = { overview, case: cas, psu, motherboard, cpu, cooler, ram, gpu, ssd, hdd, ports, keyboard, mouse, monitor, audio, network, camprint, assembly, boot, journey };
+export const units = Object.entries(L).map(([id, u], i) => Object.assign(u, { id, i }));

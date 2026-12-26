@@ -1,0 +1,24 @@
+{
+  "id": "./index.html",
+  "name": "一臺電腦如何運作｜3D 電腦解剖館",
+  "short_name": "電腦如何運作",
+  "description": "走進蓋在主機板上的 3D 展館，拆解 17 種電腦硬體，附語音導覽、互動實驗與測驗，可離線使用。",
+  "lang": "zh-Hant-TW",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b3f2f",
+  "theme_color": "#0b3f2f",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "組裝工作臺", "url": "./index.html#assembly/1" },
+    { "name": "一鍵之旅", "url": "./index.html#journey/1" },
+    { "name": "偵探篇", "url": "./story.html" }
+  ]
+}
